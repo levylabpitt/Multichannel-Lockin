@@ -35,7 +35,7 @@ Benefits:
 ### Send high-water mark (`ZMQ_SNDHWM`)
 
 - The default is 1000 messages per subscriber. At about 1.5 MB per `waveforms.*` message, one stalled subscriber could hold about 1.5 GB in the lock-in. Use a low value: **`ZMQ_SNDHWM` = 10**.
-- The limit counts whole multipart messages, not bytes, and applies per subscriber connection. XPUB filters on the publisher side, so a subscriber's queue holds only topics it subscribed to: a slow `waveforms.*` subscriber does not cause drops for a client that subscribes only to `results`. A client that subscribes to both shares one limit across them.
+- The limit counts whole multipart messages, not bytes, and applies per subscriber connection. XPUB filters on the publisher side, so a subscriber's queue holds only messages whose topic matches one of its prefixes: a slow client subscribed to `waveforms` does not cause drops for a client subscribed only to `results`. A client that subscribes to both shares one limit across them.
 - At the limit XPUB drops the message for that subscriber and `zmq_send_multi` returns without blocking (because `ZMQ_XPUB_NODROP` is 0). The subscriber sees a `seq` gap. This is the intended behavior and matches the lossy queue in front of the socket.
 - Worst-case memory per subscriber is about `SNDHWM` x the largest message plus the OS socket buffers: about 15 MB with waveforms, and up to about 100 MB in the rare case that ten sweep messages are queued.
 - Set it before `zmq_bind`; it applies to connections made after it is set.
@@ -58,6 +58,8 @@ Benefits:
 All waveform data is sent as f64le; JSON is used only for scalars and status. A sweep is typically a few minutes at the output rate (up to about 100 S/s): 5 minutes and 44 channels is about 1.3 M values, roughly 10 MB as f64le and 25 MB as JSON, and converting that many values to JSON text would block the adapter loop for an estimated second or more per sweep.
 
 Topic names become part of the public interface on release.
+
+Topic and prefix are different things. A **topic** is the full name the publisher puts in the first frame (`waveforms.ai`). A **prefix** is what a client subscribes to and what XPUB reports in its `0x01`/`0x00` messages (`waveforms.ai`, `waveforms`, `w`, or the empty string for everything). A topic is subscribed when any subscribed prefix is a prefix of it. The publisher only ever sees prefixes, never which topics they cover, so it must not compare a prefix to a topic name for equality. In this document `waveforms.*` and `sweep.*` are shorthand for the topics that start with `waveforms.` and `sweep.`; they are not subscription syntax, and ZeroMQ has no wildcards.
 
 ## Message format
 
@@ -97,11 +99,11 @@ The publisher is not placed in `Instrument.Lockin\Process.vi`, where serializati
 
 | Item | Contents |
 | --- | --- |
-| Private data | Port (or endpoint), `SNDHWM`, queue size; publish queue refnum; DVR of the prefix set (`Set<String>`, LabVIEW 2019) |
+| Private data | Port (or endpoint), `SNDHWM`, queue size; publish queue refnum; DVR of the subscribed prefixes, held in a native LabVIEW set of strings (the Set data type, new in LabVIEW 2019). `Is Subscribed.vi` loops over the set and returns True when any element is a prefix of the topic; an exact `Set Contains Element?` lookup is not enough. |
 | Created in `onCreated.vi`, released in `onDestroy.vi` | Publish queue and prefix DVR, so `Publish.vi` and `Is Subscribed.vi` are valid whenever the object exists, also before start and after stop |
 | Public events (`CreatePublicEvents.vi` / `DestroyPublicEvents.vi`) | Optional `Subscription Changed {prefix: String, subscribed: Boolean}` |
 | Owned by the `Process.vi` loop only (shift register, not private data) | Context and socket |
-| API | `Write Port.vi` (before start), `Publish.vi`, `Is Subscribed.vi`, `Get Subscriptions.vi` (list of prefixes, for debugging and `getStreamInfo`), `GetPublicEvents.vi` |
+| API | `Write Port.vi` (before start), `Publish.vi`, `Is Subscribed.vi`, `Get Subscriptions.vi` (list of subscribed prefixes, for debugging; `getStreamInfo`'s topic list comes from the lock-in, not from this), `GetPublicEvents.vi` |
 
 #### `Process.vi` states
 
@@ -138,7 +140,7 @@ A helper loop started from `onStart.vi` after the XPUB SMO. It registers for the
 - Measured on a 16 x 100000 array in steady state: building the 2D array about 4.7 ms, flatten about 3.7 ms, together about 1 ms per 1.5 MB buffer. Single-shot timings are 2-3 times higher because of first-touch allocation.
 - The `getWaveforms` event case is limited to 1 queued instance. The `getSweepWaveforms` case is not limited; sweeps are never dropped by the adapter.
 - `sweep.*` topics are serialized whenever subscribed; the registration discussion below applies only to `waveforms.*`.
-- The adapter stays registered for `getWaveforms` and skips serialization when unsubscribed. If profiling shows that the idle registration copies event data, register and unregister on the XPUB SMO's subscription-change event instead.
+- The adapter stays registered for `getWaveforms` and skips serialization when unsubscribed. If profiling shows that the idle registration copies event data, register and unregister on the XPUB SMO's subscription-change event instead. That event carries a prefix, not a topic: on each event, call `Is Subscribed.vi` for `waveforms.ai` and `waveforms.ao` rather than comparing the event's prefix to those names (a client subscribed to `waveforms` or to everything sends neither name).
 - Fallback if XPUB subscription frames are not usable: a REP command `setStream {"waveforms": true|false}`. It is global across clients.
 
 ## New REP commands
