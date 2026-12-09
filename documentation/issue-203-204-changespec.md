@@ -28,7 +28,7 @@ Benefits:
 
 - Type `ZMQ_XPUB`, bound to `tcp://*:<stream port>`. Subscribers use `ZMQ_SUB`; XPUB behaves as PUB toward them and also delivers their subscribe and unsubscribe messages to the publisher.
 - Subscription messages are one frame: byte `0x01` (subscribe) or `0x00` (unsubscribe) followed by the prefix. With the default `ZMQ_XPUB_VERBOSE` = 0, XPUB removes duplicates: a subscribe is delivered only for the first subscriber to a prefix, and an unsubscribe only when the last one leaves (including on disconnect). Each message is therefore a transition of that prefix between "no subscribers" and "at least one", and no counting is needed. `ZMQ_XPUB_VERBOSE` = 1 would deliver every subscribe but still only the last unsubscribe, which breaks counting; do not set it.
-- Stream port: command port + 1 (29171). Also reported by `getStreamInfo`.
+- Stream port: fixed at 29169, set with `XPUB\API\Write Port.vi` in `Instrument.Lockin\Overrides\enumerateStaticDependencies.vi`. It does not follow the command port, so a second lock-in instance on the same machine cannot bind it. Also reported by `getStreamInfo`.
 - Options: `ZMQ_XPUB_VERBOSE` left at its default (0, as above), `ZMQ_XPUB_NODROP` left at its default (0), `ZMQ_SNDHWM` and `ZMQ_LINGER` as below.
 - Context: the XPUB SMO creates its own context (`zmq_ctx_create`) and destroys it on stop. It calls only `zeromq.lvlib` (`<vi.lib>\addons\zeromq`) and shares no code with RemoteControl.ZMQ or `ZMQ.ContextManager`. The context manager exists for the REQ/REP client, which recreates sockets on every reconnect; the publisher has one socket for the life of the instrument, so a second context (one more ZMQ I/O thread) costs nothing that matters.
 
@@ -50,7 +50,7 @@ Benefits:
 | Topic | Issue | Source event | Rate | Payload |
 | --- | --- | --- | --- | --- |
 | `results` | #203 | `getResults` | Every buffer (about 13/s at Fs = 204789 S/s, 15753 samples) | JSON, same as the `getResults` reply |
-| `state` | #203 | `getDAQState` | Each state change | JSON `{"state": "<state>"}` |
+| `state` | #203 | `getDAQState` | Each state change only; `getDAQState` also fires with an unchanged state, and those repeats are dropped. A new subscriber gets nothing until the next change, so it reads the current state with `getState` | JSON `{"state": "<state>"}` |
 | `waveforms.ai` | #204 | `getWaveforms` | Every buffer, only while subscribed | Binary f64le |
 | `waveforms.ao` | #204 | `getWaveforms` | Every buffer, only while subscribed | Binary f64le |
 | `sweep.ao`, `sweep.ai`, `sweep.x`, `sweep.y` | #204 | `getSweepWaveforms` | End of each sweep, one message per group | Binary f64le |
@@ -147,7 +147,7 @@ A helper loop started from `onStart.vi` after the XPUB SMO. It registers for the
 
 | Command | Issue | Request | Response |
 | --- | --- | --- | --- |
-| `getStreamInfo` | #203 | none | `{"port": 29171, "topics": [...], "schemaVersion": 1}` |
+| `getStreamInfo` | #203 | none | `{"port": 29169, "topics": [...], "schemaVersion": 1}` |
 | `setStream` | #204, fallback only | `{"waveforms": true}` | none |
 
 Each needs a frame in `Get SMO HELP.vi`.
@@ -160,7 +160,7 @@ A client that needs a consistent view subscribes first, then reads current state
 import json, zmq, numpy as np
 
 sub = zmq.Context().socket(zmq.SUB)
-sub.connect("tcp://localhost:29171")
+sub.connect("tcp://localhost:29169")
 sub.setsockopt_string(zmq.SUBSCRIBE, "results")
 sub.setsockopt_string(zmq.SUBSCRIBE, "waveforms.ai")
 
