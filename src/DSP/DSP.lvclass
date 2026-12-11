@@ -171,14 +171,23 @@
 			<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
 			<Property Name="NI.ClassItem.State" Type="Int">8400896</Property>
 		</Item>
-		<Item Name="Write Timing.vi" Type="VI" URL="../Write Timing.vi">
-			<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!'#!!!!$A!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!&gt;%5V!A&lt;X6U!#"!5!!$!!!!!1!#%W6S=G^S)'FO)#BO&lt;S"F=H*P=CE!#5!+!!*'=Q!!#5!$!!)D=Q!!&amp;%"1!!)!"Q!)#&amp;.B&lt;8"M;7ZH!!!.1!I!"E:T8U^V&gt;!!!31$R!!!!!!!!!!),2&amp;.1,GRW9WRB=X-?2&amp;.1,E.P&lt;G:J:SZ5;7VJ&lt;G=N,5.M&gt;8.U:8)O9X2M!":!5!!#!!E!#A:5;7VJ&lt;G=!!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!:%5V!A;7Y!!'%!]!!-!!-!"!!%!!5!"!!%!!1!"!!'!!1!#Q!-!A!!?!!!$1A!!!!!!!!!!!!!$1M!!!!!!!!!!!!!!!!!!!!!!!!)!!!!!!!!!"!!!!!3!!!.!!!!$!!!!!!!!!!!!!!"!!U!!!!!</Property>
+		<Item Name="Write Timing.Sampling.vi" Type="VI" URL="../Write Timing.Sampling.vi">
+			<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!%S!!!!$!!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!&gt;%5V!A&lt;X6U!#"!5!!$!!!!!1!#%W6S=G^S)'FO)#BO&lt;S"F=H*P=CE!#5!+!!*'=Q!!#5!$!!)D=Q!!'E"1!!)!"Q!)$V2J&lt;7FO:SZ497VQ&lt;'FO:Q!?1(!!(A!!$1N%5V!O&lt;(:D&lt;'&amp;T=Q!'2&amp;.1)'FO!!"B!0!!$!!$!!1!"!!&amp;!!1!"!!%!!1!"A!%!!E!#A)!!(A!!!U)!!!!!!!!!!!!!!U,!!!!!!!!!!!!!!!!!!!!!!!!#!!!!!!!!!!1!!!!%A!!$1!!!!Q!!!!!!!!!!!!!!1!,!!!!!!</Property>
 			<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
 			<Property Name="NI.ClassItem.Flags" Type="Int">0</Property>
 			<Property Name="NI.ClassItem.IsStaticMethod" Type="Bool">true</Property>
 			<Property Name="NI.ClassItem.MethodScope" Type="UInt">1</Property>
 			<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
-			<Property Name="NI.ClassItem.State" Type="Int">276832256</Property>
+			<Property Name="NI.ClassItem.State" Type="Int">268967936</Property>
+		</Item>
+		<Item Name="Write Timing.Fs_Out.vi" Type="VI" URL="../Write Timing.Fs_Out.vi">
+			<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!%H!!!!#A!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!&gt;%5V!A&lt;X6U!#"!5!!$!!!!!1!#%W6S=G^S)'FO)#BO&lt;S"F=H*P=CE!)5!+!"N$&lt;WZG;7&gt;V=G&amp;U;7^O,F2J&lt;7FO:SZ'=V^0&gt;81!(E"Q!"Y!!!U,2&amp;.1,GRW9WRB=X-!"E245#"J&lt;A!!91$Q!!Q!!Q!%!!1!"1!%!!1!"!!%!!9!"!!(!!A#!!"Y!!!.#!!!!!!!!!!!!!!.#Q!!!!!!!!!!!!!!!!!!!!!!!!A!!!!!!!!!%!!!!")!!!U!!!!-!!!!!!!!!!!!!!%!#1!!!!!</Property>
+			<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
+			<Property Name="NI.ClassItem.Flags" Type="Int">0</Property>
+			<Property Name="NI.ClassItem.IsStaticMethod" Type="Bool">true</Property>
+			<Property Name="NI.ClassItem.MethodScope" Type="UInt">1</Property>
+			<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
+			<Property Name="NI.ClassItem.State" Type="Int">269230080</Property>
 		</Item>
 		<Item Name="Write Waveforms.vi" Type="VI" URL="../Write Waveforms.vi">
 			<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!'5!!!!%1!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!&gt;%5V!A&lt;X6U!#"!5!!$!!!!!1!#%W6S=G^S)'FO)#BO&lt;S"F=H*P=CE!%E"5!!-+=WFH&lt;G&amp;M)'^V&gt;!!!%%"!!!(`````!!=#15]!!""!1!!"`````Q!(!E&amp;*!!!31%!!!@````]!"Q63:7:@7!!31%!!!@````]!"Q63:7:@71!/1%!!!@````]!"Q&amp;9!!Z!1!!"`````Q!(!6E!(%"1!!9!#!!*!!I!#Q!-!!U*6W&amp;W:7:P=GVT!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!:%5V!A;7Y!!'%!]!!-!!-!"!!%!!5!"!!%!!1!"!!'!!1!$A!0!A!!?!!!$1A!!!!!!!!!!!!!$1M!!!!!!!!!!!!!!!!!!!!!!!!)!!!!!!!!!"!!!!!3!!!.!!!!$!!!!!!!!!!!!!!"!"!!!!!!</Property>
@@ -338,13 +347,13 @@
 		<Property Name="NI.ClassItem.State" Type="Int">8396800</Property>
 	</Item>
 	<Item Name="Lockin.Engine.vi" Type="VI" URL="../Lockin.Engine.vi">
-		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!+;!!!!'1!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!%E"5!!-+=WFH&lt;G&amp;M)'^V&gt;!!!%%"!!!(`````!!1#15]!!""!1!!"`````Q!%!E&amp;*!!!31%!!!@````]!"!63:7:@7!!31%!!!@````]!"!63:7:@71!/1%!!!@````]!"!&amp;9!!Z!1!!"`````Q!%!6E!+%"1!!9!"1!'!!=!#!!*!!I62'^X&lt;H.B&lt;8"M:71A6W&amp;W:7:P=GVT!"*!6!!'#F2J&lt;75A5X2B&lt;8!!!!R!-0````]$;W6Z!!N!#A!&amp;&gt;G&amp;M&gt;75!%E"!!!(`````!!Y&amp;&gt;G&amp;M&gt;75!4!$R!!!!!!!!!!),2&amp;.1,GRW9WRB=X-@5G6T&gt;7RU=S"%;7.U;7^O98*Z,3V$&lt;(6T&gt;'6S,G.U&lt;!!91&amp;!!!A!.!!]*;W6Z,8:B&lt;(6F!#*!1!!"`````Q!1&amp;&amp;*F=X6M&gt;(-A+%2J9X2J&lt;WZB=HEJ!!!`!0%!!!!!!!!!!AN%5V!O&lt;(:D&lt;'&amp;T=R23:8.V&lt;(2T,3V$&lt;(6T&gt;'6S,G.U&lt;!!71&amp;!!!A!-!"%(5G6T&gt;7RU=Q!?1(!!(A!!$1N%5V!O&lt;(:D&lt;'&amp;T=Q!(2&amp;.1)'^V&gt;!!%!!!!%E!B$5.P&lt;H2J&lt;H6F)%245$]!)%"1!!-!!!!"!!)4:8*S&lt;X)A;7YA+'ZP)'6S=G^S+1!?1(!!(A!!$1N%5V!O&lt;(:D&lt;'&amp;T=Q!'2&amp;.1)'FO!!"B!0!!$!!$!!M!%A!4!"1!&amp;1!5!"1!&amp;A!5!"1!&amp;Q-!!(A!!!U)!!!*!!!!#1!!!!E!!!!!!!!!#1!!!!!!!!!!!!!!#A!!!!!!!!!!!!!!#A!!$1!!!!Q!!!!!!!!!!!!!!1!9!!!!!!</Property>
+		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!+%!!!!'1!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!%E"5!!-+=WFH&lt;G&amp;M)'^V&gt;!!!%%"!!!(`````!!1#15]!!""!1!!"`````Q!%!E&amp;*!!!31%!!!@````]!"!63:7:@7!!31%!!!@````]!"!63:7:@71!/1%!!!@````]!"!&amp;9!!Z!1!!"`````Q!%!6E!+%"1!!9!"1!'!!=!#!!*!!I62'^X&lt;H.B&lt;8"M:71A6W&amp;W:7:P=GVT!!J!6!!'!H1Q!!!-1$$`````!WNF?1!,1!I!"8:B&lt;(6F!"*!1!!"`````Q!/"8:B&lt;(6F!%Q!]1!!!!!!!!!##U245#ZM&gt;G.M98.T(V*F=X6M&gt;(-A2'FD&gt;'FP&lt;G&amp;S?3UN1WRV=X2F=CZD&gt;'Q!'%"1!!)!$1!0#7NF?3VW97RV:1!51%!!!@````]!%!&gt;S:8.V&lt;(2T!$]!]1!!!!!!!!!##U245#ZM&gt;G.M98.T&amp;&amp;*F=X6M&gt;(-N,5.M&gt;8.U:8)O9X2M!":!5!!#!!Q!%1&gt;3:8.V&lt;(2T!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!&gt;%5V!A&lt;X6U!!1!!!!31#%.1W^O&gt;'FO&gt;75A2&amp;.10Q!A1&amp;!!!Q!!!!%!!B.F=H*P=C"J&lt;C!I&lt;G]A:8*S&lt;X)J!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!:%5V!A;7Y!!'%!]!!-!!-!#Q!3!"-!&amp;!!6!"1!&amp;!!7!"1!&amp;!!8!Q!!?!!!$1A!!!E!!!!*!!!!#1!!!!!!!!!*!!!!!!!!!!!!!!!+!!!!!!!!!!!!!!!+!!!.!!!!$!!!!!!!!!!!!!!"!"A!!!!!</Property>
 		<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
 		<Property Name="NI.ClassItem.Flags" Type="Int">128</Property>
 		<Property Name="NI.ClassItem.IsStaticMethod" Type="Bool">true</Property>
 		<Property Name="NI.ClassItem.MethodScope" Type="UInt">1</Property>
 		<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
-		<Property Name="NI.ClassItem.State" Type="Int">44040208</Property>
+		<Property Name="NI.ClassItem.State" Type="Int">8396816</Property>
 	</Item>
 	<Item Name="Lockin.Low Pass Filter (subVI).vi" Type="VI" URL="../Lockin.Low Pass Filter (subVI).vi">
 		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!''!!!!%!!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!$5!+!!&gt;'9S!I3(IJ!!B!6!!$!8A!'%"!!!(`````!!5+=WFH&lt;G&amp;M)'^V&gt;!!!(E"Q!"Y!!!U,2&amp;.1,GRW9WRB=X-!"U245#"P&gt;81!"!!!!":!)2"#&gt;82U:8*X&lt;X*U;$]A7V2&gt;!!!A1&amp;!!!Q!!!!%!!B.F=H*P=C"J&lt;C!I&lt;G]A:8*S&lt;X)J!".!!Q!-27RF&lt;76O&gt;#"%982B!!!51&amp;1!!QV3:7:F=G6O9W5A&lt;X6U!":!1!!"`````Q!-#8.J:WZB&lt;#"J&lt;A!?1(!!(A!!$1N%5V!O&lt;(:D&lt;'&amp;T=Q!(2&amp;.1)'FO)!"B!0!!$!!$!!1!"A!(!!A!#!!*!!A!#A!,!!U!$A-!!(A!!!U)!!!*!!!!$1I!!!U,!!!!!!!!!!!!!!I!!!!!!!!!#A!!!!I!!!%+!!!!#!!!$1!!!!Q!!!!!!!!!!!!!!1!0!!!!!!</Property>
@@ -383,7 +392,7 @@
 		<Property Name="NI.ClassItem.State" Type="Int">10493952</Property>
 	</Item>
 	<Item Name="Lockin.Sample.vi" Type="VI" URL="../Lockin.Sample.vi">
-		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!(1!!!!$Q!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!"*!6!!'#F2J&lt;75A5X2B&lt;8!!!!R!-0````]$;W6Z!!N!#A!&amp;&gt;G&amp;M&gt;75!%E"!!!(`````!!=&amp;&gt;G&amp;M&gt;75!4!$R!!!!!!!!!!),2&amp;.1,GRW9WRB=X-@5G6T&gt;7RU=S"%;7.U;7^O98*Z,3V$&lt;(6T&gt;'6S,G.U&lt;!!91&amp;!!!A!'!!A*;W6Z,8:B&lt;(6F!#*!1!!"`````Q!*&amp;&amp;*F=X6M&gt;(-A+%2J9X2J&lt;WZB=HEJ!!!`!0%!!!!!!!!!!AN%5V!O&lt;(:D&lt;'&amp;T=R23:8.V&lt;(2T,3V$&lt;(6T&gt;'6S,G.U&lt;!!71&amp;!!!A!&amp;!!I(5G6T&gt;7RU=Q!?1(!!(A!!$1N%5V!O&lt;(:D&lt;'&amp;T=Q!(2&amp;.1)'FO)!!A1&amp;!!!Q!!!!%!!B.F=H*P=C"J&lt;C!I&lt;G]A:8*S&lt;X)J!'%!]!!-!!-!"!!,!!Q!"!!%!!1!"!!.!!1!"!!-!A!!?!!!$1A!!!!!!!!*!!!!$1M!!!!!!!!!!!!!!!!!!!!!!!!)!!!!!!!!!!!!!!!)!!!.!!!!$!!!!!!!!!!!!!!"!!Y!!!!!</Property>
+		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">'1#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!'[!!!!$Q!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!!J!6!!'!H1Q!!!-1$$`````!WNF?1!,1!I!"8:B&lt;(6F!"*!1!!"`````Q!("8:B&lt;(6F!%Q!]1!!!!!!!!!##U245#ZM&gt;G.M98.T(V*F=X6M&gt;(-A2'FD&gt;'FP&lt;G&amp;S?3UN1WRV=X2F=CZD&gt;'Q!'%"1!!)!"A!)#7NF?3VW97RV:1!51%!!!@````]!#1&gt;S:8.V&lt;(2T!$]!]1!!!!!!!!!##U245#ZM&gt;G.M98.T&amp;&amp;*F=X6M&gt;(-N,5.M&gt;8.U:8)O9X2M!":!5!!#!!5!#A&gt;S:8.V&lt;(2T!"Z!=!!?!!!.#U245#ZM&gt;G.M98.T!!&gt;%5V!A;7YA!#"!5!!$!!!!!1!#%W6S=G^S)'FO)#BO&lt;S"F=H*P=CE!91$Q!!Q!!Q!%!!M!$!!%!!1!"!!%!!U!"!!%!!Q#!!"Y!!!.#!!!!!!!!!E!!!!.#Q!!!!!!!!!!!!!!!!!!!!!!!!A!!!!!!!!!!!!!!!A!!!U!!!!-!!!!!!!!!!!!!!%!$A!!!!!</Property>
 		<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
 		<Property Name="NI.ClassItem.Flags" Type="Int">128</Property>
 		<Property Name="NI.ClassItem.IsStaticMethod" Type="Bool">true</Property>

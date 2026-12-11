@@ -27,6 +27,8 @@
 		<Item Name="Lockin.setREF_TC--cluster.ctl" Type="VI" URL="../API/Lockin.setREF_TC--cluster.ctl"/>
 		<Item Name="Lockin.setSamplingFsMode--cluster.ctl" Type="VI" URL="../API/Lockin.setSamplingFsMode--cluster.ctl"/>
 		<Item Name="Lockin.setSamplingMode--cluster.ctl" Type="VI" URL="../API/Lockin.setSamplingMode--cluster.ctl"/>
+		<Item Name="Lockin.getFsOut--Cluster.ctl" Type="VI" URL="../API/Lockin.getFsOut--Cluster.ctl"/>
+		<Item Name="Lockin.setFsOut--Cluster.ctl" Type="VI" URL="../API/Lockin.setFsOut--Cluster.ctl"/>
 		<Item Name="Lockin.setState--cluster.ctl" Type="VI" URL="../API/Lockin.setState--cluster.ctl"/>
 		<Item Name="Lockin.setSweep_Table--cluster.ctl" Type="VI" URL="../API/Lockin.setSweep_Table--cluster.ctl"/>
 		<Item Name="Lockin.setSweep_Time--cluster.ctl" Type="VI" URL="../API/Lockin.setSweep_Time--cluster.ctl"/>
