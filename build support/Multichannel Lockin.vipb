@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2018" Created_Date="2020-02-19 10:43:53" Modified_Date="2026-11-14 12:55:11" Creator="Patrick Irvin" Comments="" ID="80de30b28ebdb1c6d85edc470ca6b943">
+<VI_Package_Builder_Settings Version="2018" Created_Date="2020-02-19 10:43:53" Modified_Date="2026-12-14 11:18:15" Creator="Patrick Irvin" Comments="" ID="1bf6d01990caed534917f6ee04282b7a">
   <Library_General_Settings>
     <Package_File_Name>LevyLab_lib_Lockin_Multichannel</Package_File_Name>
-    <Library_Version>3.10.5.106</Library_Version>
+    <Library_Version>3.11.0.106</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\src</Library_Source_Folder>
     <Library_Output_Folder>..\builds\Package</Library_Output_Folder>
@@ -38,15 +38,36 @@
       <Copyright/>
       <Packager/>
       <URL>https://github.com/levylabpitt/Multichannel-Lockin</URL>
-      <Release_Notes>### 3.10.5
+      <Release_Notes>### 3.11.0
 
-#200: measureInputOffset honors "channels" (1-based; empty = all). Only the listed AO channels are zeroed according to "zero" (both, ac, dc, none) and only the listed AI channels get a new InputOffset; other channels are left unchanged. Fixes the empty-list case, which skipped the wait for the outputs to reach zero, and channel numbers above the AO count, which could stall the measurement until the timeout.
+**Compatibility:**
+- **`Fs_Out` is no longer part of `setSampling` and `getSampling`.** Scripts that send it there must use `setFsOut` instead; an `Fs_Out` sent in `setSampling` is ignored without an error. Relink LabVIEW code that uses this package (e.g. Transport) against this version, and update the package, the exe and Transport together.
 
-#199 (part 1): internal reorganization, mainly to speed up builds.
-- Public typedefs (AO/AI/REF/Sweep/DAQ configuration, API command clusters) moved out of the Instrument.DAQ and Instrument.Lockin classes into a new class-free library, Lockin.Typedefs.lvlib, so code that uses them no longer loads the whole acquisition engine.
-- Lockin.Utilities.lvlib moved out of Instrument.Lockin.lvlib.
-- Test and sandbox VIs removed from the shipped classes (moved to Tests\ or deleted); Caraya is no longer a runtime dependency.
-- Typedef labels are unchanged, so the JSON/ZMQ wire protocol is unchanged. Qualified names did change: LabVIEW code that links this package (e.g. Transport) must be relinked against this version.</Release_Notes>
+- **Filter time constant corrected (#206):** the reference low-pass filter used twice the time constant that was set. It now uses the set value. At the same TC setting as 3.10.x, the output settles twice as fast and the noise bandwidth is doubled, so white noise on X and Y is about 1.4 times higher. To get the previous filtering, double the TC (the maximum is 10 s). Settled signal amplitudes are unchanged, and the settling time, noise bandwidth and -3 dB frequency shown in the UI are now correct.
+
+#203, #204: live data stream. The lock-in now publishes data on a second ZeroMQ socket (XPUB, port 29169), so clients can subscribe instead of polling. The command port (29170) is unchanged.
+- Topics: `state`, `results`, `waveforms.ai`, `waveforms.ao`, `sweep.ai`, `sweep.ao`, `sweep.x`, `sweep.y`. Subscribing to `waveforms` or `sweep` gets the whole group.
+- Each message has three frames: topic, JSON header, data. `state` and `results` data is JSON; waveform and sweep data is little-endian float64, channel by channel.
+- The header has a timestamp (`t0`) and a per-topic sequence number (`seq`); a gap in `seq` means missed messages. Waveform and sweep headers also list the channels, samples per channel and `dt`.
+- `state` is sent only when it changes; use `getState` for the current value. Sweep data is sent at the end of each sweep.
+- New command `getStreamInfo` returns the port, the topics, the current subscriptions and whether the stream is running.
+- The port is fixed, so only one lock-in per PC can stream.
+
+#207: output rate has its own commands, `setFsOut` and `getFsOut`.
+- `setFsOut {"FsOut": 100}` changes the output rate without restarting the acquisition. 0 (or less) means automatic, calculated from the reference time constant and roll-off.
+- The applied rate is Fs divided by a whole number, between Fs/#s and Fs, so it can differ from the request. `getFsOut` returns the applied rate.
+- The request is kept when Fs or #s changes, and the applied rate is recalculated.
+- Sending only `Fs` and `#s` to `setSampling` no longer sets a very high output rate, which could cause growing memory use and DAQ overruns.
+
+Other changes
+- `setSampling` while acquisition is active stops acquisition, applies the new timing, and restarts acquisition. It restarts only if the requested Fs or #s changed. If several requests arrive during a restart, the last one is used (#208).
+- Result timestamps now come from the acquired data instead of the time of processing, and AO waveforms have the same start time as the AI waveforms of the same block.
+- Lower CPU use when the lock-in is idle.
+- HELP text corrections (#202).
+
+Known issues
+- In automatic mode, changing the time constant remotely does not update the output rate.
+- Changing a reference setting on the UI replaces an output rate that was set remotely, and the UI's Auto checkbox does not follow a remote `setFsOut`.</Release_Notes>
     </Description>
     <Destinations>
       <Toolkit_VIs>
@@ -1130,7 +1151,7 @@
         <Path>..\src\Instrument.Lockin\API\measureInputOffset.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>A5B952A81FE272B4E63E1715E66D7AE2</GUID>
+      <GUID>C02E272A4621A9F914C612BF9E803603</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -1417,7 +1438,7 @@
         <Path>..\src\DAQmx\Tree.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>72AEC610379C4B0B8A053712ACA8900A</GUID>
+      <GUID>3FD615269D243DB70D8E390FCD808880</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
