@@ -4,6 +4,8 @@ Goal: a client (Transport, a script, another instrument) can call the lock-in AP
 
 Everything below was read from the files on `develop` after Release 3.10.4.104 (2026-11-11): class membership from the `.lvclass` XML, dependencies from the link tables inside the `.vi`/`.ctl` files (qualified names `Owner.lvclass:Item.ctl`). Link-table reads cannot see wiring; anything marked "check" needs a look in LabVIEW.
 
+**Status (2026-11-16): Phase 0 and Phase 1 shipped; Phase 2 and Phase 3 shelved.** Phase 0 and Phase 1 were released in lock-in 3.10.5.105, with Transport relinked and released as 2.7.1.66. They did not measurably shorten this repo's builds (the VIP packages all of `src\` and the exe compiles the whole engine either way; the exe still takes about 14 min), but they removed test code and Caraya from the package and exe, broke the `Instrument.DAQ` / `Instrument.Lockin` typedef cycle, and let Transport's sweep typedefs load without the engine. Phase 2 would mainly save Transport the engine load. Measured: the Transport Server's first load of the lock-in (via Configure Experiment) takes about 30 s once per session, part of which is the framework and other instruments, and Phase 2 would only remove the engine part if Transport's Control Experiment also switched to loading `Instrument.Lockin.API`. That does not justify retyping ~75 class terminals plus another Transport relink and joint release. Phase 3 depends on Phase 2 and is shelved with it. Revisit if there is a concrete need: the API on a PC without DAQmx, split API/server packages, or slow Transport loads. The Phase 2 plan below is kept for that case.
+
 ## What exists today
 
 **Hierarchy.** `Instrument` (framework) -> `Instrument.LockinAPI` (framework, `user.lib\LevyLab\Instrument Framework\Instrument Types\Lockin`) -> `Instrument.Lockin` (this repo). `Instrument.LockinAPI` already has its own API VIs and `LockinAPI.*` typedefs.
@@ -156,8 +158,8 @@ Most of these were sandboxes, not tests: run-until-stop loops with graphs, no Ca
 
 ### Remaining Phase 0 work
 
-1. **Build the VIP** to confirm Phase 0 (test plan row 1).
-2. **Remove the empty test libraries** `Tests\DAQmx\Tests.DAQmx.lvlib` and `Tests\Generator\Tests.Generator.lvlib` (no members after the DAQmx and Generator tests stayed in their classes) and their entries in the Unit Tests project.
+1. **Build the VIP** to confirm Phase 0 (test plan row 1). Done 2026-11-14: released as 3.10.5.105 (with Phase 1). The first attempt failed with VIPM "source VIs or Libraries are missing: Tests.Generator.lvlib, Tests.DAQmx.lvlib; callers: Generator.lvclass, DAQmx.lvclass": deleting those two test libraries (item 2, `da160bc9`) left them listed as Friended Library in `Generator.lvclass` and `DAQmx.lvclass`. LabVIEW loads a class with a missing friend silently; the VIP build does not. Removing the two friends (class Properties > Friends) fixed it. When a test library is deleted, remove it from every class's friend list.
+2. **Remove the empty test libraries** `Tests\DAQmx\Tests.DAQmx.lvlib` and `Tests\Generator\Tests.Generator.lvlib` (no members after the DAQmx and Generator tests stayed in their classes) and their entries in the Unit Tests project. Done (`da160bc9`), plus their friend entries in the classes (see item 1).
 3. **Code without callers** (raw link-table scan; confirm in LabVIEW): `DAQmx:Sync.Config.vi`; `Instrument.DAQ:Simulate Waveguide.vi` and `Waveguide Model.vim` (the waveguide simulation looks dead); `DAQmx:Read Waveforms.vi` (added during Phase 0, no caller yet).
 
 Expected result: 25 of the 39 VIs leave `src\` (about 5% of the VIP's file count), Caraya leaves the exe and the package's dependency tree (confirmed: nothing in `src\` links Caraya), and the member lists for Phases 1 and 2 are shorter.
@@ -225,7 +227,7 @@ Order:
 
 `Instrument.DAQ`, `Instrument.Lockin` and `Instrument UI.Lockin` all use `Lockin.Typedefs` and no longer load each other's typedefs. The `Instrument.Lockin` -> `Instrument.DAQ` typedef cycle is gone. What remains between them are real calls (the SMO calls `DAQ.set*` VIs; the UI calls server helpers), handled in Phase 2.
 
-## Phase 2: `Instrument.Lockin.API`
+## Phase 2: `Instrument.Lockin.API` (shelved 2026-11-16, see Status at the top)
 
 ```
 Instrument                    (framework, unchanged)
@@ -281,6 +283,8 @@ Transport loads the installed copy in `<user.lib>\LevyLab\Lockin-Multichannel`, 
 
 Fallback if the junction is not wanted: install the new package, open Transport and replace the disconnected typedefs by hand. Only the ~10 carrier typedefs listed above and the handful of VIs that use lock-in VIs directly (`Open Me.vi`, `Tree.vi`, `Lockin_sweep.vi`, `Lockin_time.vi`, `Results (Dictionary) to X and Y Arrays.vi`) need it; the other ~60 files follow their typedefs.
 
+**Phase 1 status (2026-11-16):** Transport was relinked against lock-in 3.10.5.105 and released as 2.7.1.66 (`Transport.vipb` requires `levylab_lib_lockin_multichannel >=3.10.5.105`); 3 Transport files link `Lockin.Typedefs`. Still linking the old `Instrument.DAQ.lvclass:` names (link entries with a path, so they will show as missing once 3.10.5 is installed): 6 files of **Sweep Control** (a separate product in the Transport repo, `Sweep Control\build support\Sweep Control.vipb`, last released 2.0.0.14): `Continuous B sweep.vi`, `API\Read Sweep Configuration File.vi`, `API\Read Sweep Configuration Example.vi`, `API (file)\Read Continuous B Sweep.json.vi`, `Typedefs\Continuous B Sweep JSON--Cluster.ctl`, `Typedefs\Lockin Sweep--Cluster.ctl` (AO/REF/Sweep channel typedefs); plus `documentation\Open Me.vi` and `Tests\Sandbox\Cluster Typedef JSON Staging.vi`, which are outside Transport's `src\`. Another 68 Transport files embed old names only inside type copies.
+
 After this, Transport's sweep typedefs load `Lockin.Typedefs` only, and its `Lockin_*` experiments load `Instrument.Lockin.API` only. `Open Me.vi` still launches the server through `Instrument.Lockin.AppLauncher.vi`, which loads the engine, as intended.
 
 ## Phase 3 (optional): package split
@@ -291,7 +295,7 @@ Phases 1-2 give Transport the light load but do not shorten the build: VIPM stil
 
 | # | Check | Expected |
 | --- | --- | --- |
-| 1 | After Phase 0: build the VIP | builds; no Caraya or `Tests.DSP.lvlib` in the package dependencies (the friend entry points outside `src\` and must not be pulled in); mass compile of `Tests\` reports no broken VIs; `Tests\` VIs run from the Unit Tests project |
+| 1 | After Phase 0: build the VIP (passed 2026-11-14, 3.10.5.105: 725 files vs 747 in 3.10.4.104; dependencies only `levylab_lib_instrument_type` and `levylab_lib_levylab_instruments`; no `Tests.*.lvlib` in the package) | builds; no Caraya or `Tests.DSP.lvlib` in the package dependencies (the friend entry points outside `src\` and must not be pulled in); mass compile of `Tests\` reports no broken VIs; `Tests\` VIs run from the Unit Tests project |
 | 2 | After Phase 1 step 1: search `src\` for `Get State-enum.ctl`, `TerminalConfiguration--ring.ctl`, `Instrument.DAQ.lvclass` + `Simulation Mode` | no hits |
 | 3 | After Phase 1: open `Lockin.Typedefs.lvlib` alone | nothing else loads |
 | 4 | After Phase 2: open `Instrument.Lockin.API\...\Get SMO Port.vi` alone | only framework + `Instrument.Lockin.API` + `Lockin.Typedefs` in memory; no `Instrument.DAQ`, DAQmx, `nidaqmx` |
