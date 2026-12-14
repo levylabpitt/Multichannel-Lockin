@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2018" Created_Date="2020-02-19 10:43:53" Modified_Date="2026-12-14 11:40:35" Creator="Patrick Irvin" Comments="" ID="9608b76deb365731efeb92c4ea623137">
+<VI_Package_Builder_Settings Version="2018" Created_Date="2020-02-19 10:43:53" Modified_Date="2026-12-14 18:25:41" Creator="Patrick Irvin" Comments="" ID="8d5fed0f8e062c887a2ee79ca2f3829f">
   <Library_General_Settings>
     <Package_File_Name>LevyLab_lib_Lockin_Multichannel</Package_File_Name>
-    <Library_Version>3.11.0.106</Library_Version>
+    <Library_Version>3.11.0.109</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\src</Library_Source_Folder>
     <Library_Output_Folder>..\builds\Package</Library_Output_Folder>
@@ -18,7 +18,7 @@
   <Advanced_Settings>
     <Package_Dependencies>
       <Additional_External_Dependencies>levylab_lib_instrument_type &gt;=1.2.3.15</Additional_External_Dependencies>
-      <Additional_External_Dependencies>levylab_lib_levylab_instruments &gt;=1.15.14.56</Additional_External_Dependencies>
+      <Additional_External_Dependencies>levylab_lib_levylab_instruments &gt;=1.15.15.58</Additional_External_Dependencies>
     </Package_Dependencies>
     <Custom_Action_VIs>
       <Pre-Build_VI>Pre-Build Custom Action.vi</Pre-Build_VI>
@@ -1180,7 +1180,7 @@ Known issues
         <Path>..\src\Instrument.Lockin\API\setFsOut.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>C02E272A4621A9F914C612BF9E803603</GUID>
+      <GUID>C2CBD62C5FECABABDF5D1A34CF4FA962</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -1467,7 +1467,7 @@ Known issues
         <Path>..\src\DAQmx\Tree.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>3FD615269D243DB70D8E390FCD808880</GUID>
+      <GUID>03BD3A917DD8F4FA18D4438A56B1FB7F</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
